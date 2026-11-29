@@ -1,0 +1,20 @@
+[
+  {
+    "id": 2,
+    "priority": 1,
+    "action": { "type": "redirect", "redirect": { "extensionPath": "/blocked.html" } },
+    "condition": {
+      "regexFilter": "^https?://([a-z0-9-]+\\.)*instagram\\.com/reels?(/|\\?|#|$)",
+      "resourceTypes": ["main_frame"]
+    }
+  },
+  {
+    "id": 3,
+    "priority": 1,
+    "action": { "type": "redirect", "redirect": { "extensionPath": "/blocked.html" } },
+    "condition": {
+      "regexFilter": "^https?://([a-z0-9-]+\\.)*youtube\\.com/shorts(/|\\?|#|$)",
+      "resourceTypes": ["main_frame"]
+    }
+  }
+]

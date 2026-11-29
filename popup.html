@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+  <title>Social Focus</title>
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <div class="mark" aria-hidden="true">✦</div>
+      <div class="brand"><h1>Social Focus</h1><p>Less noise. More intention.</p></div>
+      <span class="state-pill" id="state-pill">Active</span>
+    </header>
+
+    <section class="master-card" aria-label="Global protection">
+      <div class="master-line">
+        <div>
+          <div class="kicker">GLOBAL PROTECTION</div>
+          <h2 id="master-heading">Focus mode is on</h2>
+          <p id="master-description">Quietly removing distractions from your feed.</p>
+        </div>
+        <label class="switch master-switch">
+          <input type="checkbox" id="setting-enabled" data-setting="enabled" checked aria-label="Enable all Social Focus blocking and filtering">
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="master-foot" id="master-foot">Facebook · Instagram · YouTube</div>
+    </section>
+
+    <section class="count-card" aria-label="Session filtering statistics">
+      <div class="count-top">
+        <div>
+          <div class="kicker muted">THIS BROWSER SESSION</div>
+          <div class="count-row"><strong id="removed-count" aria-live="polite">0</strong><span>posts hidden</span></div>
+        </div>
+        <button class="text-button" type="button" id="reset-count" title="Reset session counter">Reset</button>
+      </div>
+      <div class="breakdown" id="removed-breakdown">Only filtered posts and Reels sections are counted.</div>
+      <div class="scan-status" id="sf-scan-status" role="status">Checking Facebook filter…</div>
+    </section>
+
+    <section class="settings-card" id="filter-options" aria-label="Facebook home feed controls">
+      <div class="section-heading"><div><h2>Facebook feed</h2><p>Applies only to your Home feed, not profiles or groups.</p></div></div>
+      <label class="setting-row">
+        <span class="setting-copy"><strong>Shared video posts</strong><small>Hide videos shared by friends. Keep their original videos and normal shared posts.</small></span>
+        <span class="switch"><input type="checkbox" data-setting="sharedVideos" checked><span class="slider"></span></span>
+      </label>
+      <label class="setting-row">
+        <span class="setting-copy"><strong>Posts with “Follow”</strong><small>Remove posts that show a Follow control beside the author.</small></span>
+        <span class="switch"><input type="checkbox" data-setting="followPosts" checked><span class="slider"></span></span>
+      </label>
+      <label class="setting-row">
+        <span class="setting-copy"><strong>Suggested &amp; sponsored</strong><small>Hide identifiable recommendations and sponsored feed posts.</small></span>
+        <span class="switch"><input type="checkbox" data-setting="suggestions" checked><span class="slider"></span></span>
+      </label>
+      <label class="setting-row">
+        <span class="setting-copy"><strong>Reels in Facebook feed</strong><small>Remove Reels carousels and the Reels navigation tab.</small></span>
+        <span class="switch"><input type="checkbox" data-setting="reelsInFeed" checked><span class="slider"></span></span>
+      </label>
+      <label class="setting-row">
+        <span class="setting-copy"><strong>Blurred media previews</strong><small>Hide complete posts with large, identifiable blurred previews.</small></span>
+        <span class="switch"><input type="checkbox" data-setting="blurredPreviews" checked><span class="slider"></span></span>
+      </label>
+    </section>
+
+    <section class="settings-card" aria-label="Other protection controls">
+      <div class="section-heading"><div><h2>Other controls</h2><p>These settings work across supported websites.</p></div></div>
+      <label class="setting-row">
+        <span class="setting-copy"><strong>Block Shorts &amp; Reels pages</strong><small>Block Instagram Reels, YouTube Shorts and Facebook Reels, except your intentional profile-view exception.</small></span>
+        <span class="switch"><input type="checkbox" data-setting="blockShortVideos" checked><span class="slider"></span></span>
+      </label>
+      <label class="setting-row">
+        <span class="setting-copy"><strong>Show Facebook counter</strong><small>Small on-page number of posts hidden this session.</small></span>
+        <span class="switch"><input type="checkbox" data-setting="showCounter" checked><span class="slider"></span></span>
+      </label>
+    </section>
+    <p id="save-status" class="save-status" role="status" aria-live="polite"></p>
+    <footer>v1.17 · Settings and counts stay on this device. Personal profiles and group posts are not filtered. Facebook's markup can change, so detection is best effort.</footer>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>

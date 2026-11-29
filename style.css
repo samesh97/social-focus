@@ -1,0 +1,54 @@
+:root{color-scheme:light;--ink:#192a34;--muted:#62747f;--line:#e4ebeb;--green:#127f68;--soft:#e9f7f1;--bg:#f5f7f8}
+*{box-sizing:border-box}
+html{width:380px;max-height:640px;overflow:auto;scrollbar-color:#ccd7d5 transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.4 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.app{padding:17px 17px 13px;display:flex;flex-direction:column;gap:12px}
+.app-header{display:flex;align-items:center;gap:10px;margin-bottom:2px}
+.mark{height:39px;width:39px;display:grid;place-items:center;background:#127f68;color:white;font-size:25px;border-radius:12px}
+.brand{flex:1;min-width:0}
+h1{font-size:18px;margin:0;letter-spacing:-.45px;line-height:1.1}
+.brand p{margin:3px 0 0;font-size:11px;color:var(--muted)}
+.state-pill{border-radius:20px;background:#d7f3e7;color:#147458;padding:5px 9px;font-size:11px;font-weight:750}
+.state-pill.paused{background:#e4e8e9;color:#58656d}
+.master-card{background:linear-gradient(140deg,#192f37,#203f41);color:#fff;border-radius:16px;padding:17px 16px 13px;box-shadow:0 7px 18px #17362a18}
+.master-line{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.kicker{font-size:9px;letter-spacing:1.25px;font-weight:800;color:#b5dad0}
+.master-card h2{margin:5px 0 4px;font-size:17px;letter-spacing:-.5px}
+.master-card p{margin:0;max-width:235px;font-size:11px;color:#bdd1d0;line-height:1.5}
+.master-foot{border-top:1px solid #ffffff20;color:#bdd1d0;margin-top:14px;padding-top:11px;font-size:10px}
+.count-card,.settings-card{border:1px solid var(--line);background:#fff;border-radius:15px;overflow:hidden}
+.count-card{padding:14px 15px}
+.count-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.kicker.muted{color:#748b8e}
+.count-row{display:flex;align-items:baseline;gap:9px;margin-top:3px}
+.count-row strong{font-size:35px;letter-spacing:-1.8px;line-height:1.2;color:#186c5d;font-variant-numeric:tabular-nums}
+.count-row span{font-size:12px;color:#52666b}
+.text-button{color:#48756c;border:1px solid #d7e8e0;background:#f4faf7;padding:6px 11px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer}
+.text-button:hover{background:#e1f6ec}
+.text-button:focus-visible,input:focus-visible+.slider{outline:3px solid #7acdb2;outline-offset:2px}
+.breakdown{font-size:11px;color:#6d8185;margin-top:7px;line-height:1.5}
+.scan-status{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:10.5px;color:#447367}
+.section-heading{padding:14px 15px 9px}
+.section-heading h2{font-size:13px;letter-spacing:-.15px;margin:0}
+.section-heading p{font-size:10.5px;color:var(--muted);margin:3px 0 0;line-height:1.45}
+.setting-row{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:12px 15px;border-top:1px solid #eef1f1;cursor:pointer;min-height:55px}
+.setting-row:hover{background:#fafdfb}
+.setting-copy{min-width:0;flex:1}
+.setting-copy strong{font-size:12px;font-weight:720;display:block}
+.setting-copy small{display:block;margin-top:3px;color:#76888e;line-height:1.45;font-size:10.5px}
+.switch{position:relative;display:block;width:37px;height:23px;flex:0 0 37px;cursor:pointer}
+.switch input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:2}
+.slider{display:block;width:37px;height:23px;border-radius:23px;background:#bdc8cb;transition:background .15s;position:relative}
+.slider:before{content:"";position:absolute;top:3px;left:3px;width:17px;height:17px;border-radius:50%;background:white;box-shadow:0 1px 3px #0002;transition:transform .15s}
+.switch input:checked+.slider{background:#138269}
+.switch input:checked+.slider:before{transform:translateX(14px)}
+.switch input:disabled+.slider{opacity:.45;cursor:not-allowed}
+.master-switch{width:43px;height:26px;flex-basis:43px}
+.master-switch .slider{width:43px;height:26px}
+.master-switch .slider:before{height:20px;width:20px}
+.master-switch input:checked+.slider:before{transform:translateX(17px)}
+body.is-paused .settings-card{opacity:.72}
+.save-status{min-height:10px;margin:-4px 3px 0;text-align:center;color:#236e5e;font-size:10.5px}
+.save-status.error{color:#c13232}
+footer{text-align:center;font-size:10px;color:#84949b;line-height:1.55;padding:0 7px 7px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}

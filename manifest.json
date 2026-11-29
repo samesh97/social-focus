@@ -1,0 +1,79 @@
+{
+  "manifest_version": 3,
+  "name": "Social Focus",
+  "version": "1.17.0",
+  "description": "Quiet Facebook feed filtering with live session counter and adjustable blocking controls. Keep original posts, group posts and followed Pages.",
+  "permissions": [
+    "storage",
+    "declarativeNetRequest"
+  ],
+  "host_permissions": [
+    "*://*.facebook.com/*",
+    "*://facebook.com/*",
+    "*://*.instagram.com/*",
+    "*://instagram.com/*",
+    "*://*.youtube.com/*",
+    "*://youtube.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Social Focus"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.facebook.com/*",
+        "*://facebook.com/*",
+        "*://*.instagram.com/*",
+        "*://instagram.com/*",
+        "*://*.youtube.com/*",
+        "*://youtube.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "*://*.facebook.com/*",
+        "*://facebook.com/*"
+      ],
+      "css": [
+        "facebook-feed.css"
+      ],
+      "js": [
+        "facebook-feed.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "short_video_block",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "blocked.html",
+        "blocked.css"
+      ],
+      "matches": [
+        "*://*.facebook.com/*",
+        "*://facebook.com/*",
+        "*://*.instagram.com/*",
+        "*://instagram.com/*",
+        "*://*.youtube.com/*",
+        "*://youtube.com/*"
+      ]
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  }
+}
